@@ -10,8 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_12_134854) do
-  create_table "cart_items", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+ActiveRecord::Schema[8.1].define(version: 2026_11_19_210351) do
+  create_table "cart_items", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "cart_id", null: false
     t.bigint "drink_id", null: false
     t.integer "quantity"
@@ -21,7 +21,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_12_134854) do
     t.index ["drink_id"], name: "index_cart_items_on_drink_id"
   end
 
-  create_table "carts", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+  create_table "carts", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -35,6 +35,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_12_134854) do
     t.integer "volume"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "reviews", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.string "comment", limit: 1000
+    t.integer "rating"
+    t.bigint "author_id", null: false
+    t.bigint "drink_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["author_id"], name: "index_reviews_on_author_id"
+    t.index ["drink_id"], name: "index_reviews_on_drink_id"
   end
 
   create_table "sessions", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
@@ -57,5 +68,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_12_134854) do
   add_foreign_key "cart_items", "carts"
   add_foreign_key "cart_items", "drinks"
   add_foreign_key "carts", "users"
+  add_foreign_key "reviews", "drinks"
+  add_foreign_key "reviews", "users", column: "author_id"
   add_foreign_key "sessions", "users"
 end

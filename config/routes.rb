@@ -1,10 +1,16 @@
 Rails.application.routes.draw do
-  resource :cart, only: [:show, :destroy]
-  resources :cart_items, only: [:create, :update, :destroy]
+  root 'drinks#index'
+  resource :cart, only: [:show, :destroy] do
+    put ':drink_id', action: :update, as: :update
+    patch ':drink_id', action: :add, as: :add
+    delete ':drink_id', action: :remove, as: :remove
+  end
   resources :users, only: [:new, :create]
   resource :session
   resources :passwords, param: :token
-  resources :drinks
+  resources :drinks do
+    resources :reviews, except: :index
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -16,5 +22,5 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  root "drinks#index"
+  # root "posts#index"
 end
